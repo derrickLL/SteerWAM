@@ -703,9 +703,9 @@
 
       <div class="metrics-strip">
         <div class="metric-cell">
-          <div class="metric-val accent">77.3%</div>
+          <div class="metric-val accent">77.33%</div>
           <div class="metric-name"><span class="i18n-zh">独立测试目标成功率</span><span class="i18n-en">Held-Out Target Success</span></div>
-          <div class="metric-note"><span class="i18n-zh">由基线 12.7% 提升 +64.6pp</span><span class="i18n-en">Up from 12.7% (+64.6 pp)</span></div>
+          <div class="metric-note"><span class="i18n-zh">基线 12.67%（+64.67 pp）</span><span class="i18n-en">From 12.67% (+64.67 pp)</span></div>
         </div>
         <div class="metric-cell">
           <div class="metric-val">9.7 ms</div>
@@ -718,9 +718,9 @@
           <div class="metric-note"><span class="i18n-zh">由双模型 17.8 GiB 压降</span><span class="i18n-en">Down from 17.8 GiB dual-base</span></div>
         </div>
         <div class="metric-cell">
-          <div class="metric-val">97.5%</div>
+          <div class="metric-val">98.67%</div>
           <div class="metric-name"><span class="i18n-zh">原任务保持率</span><span class="i18n-en">Source Task Retention</span></div>
-          <div class="metric-note"><span class="i18n-zh">350 组独立测试综合 88.9%</span><span class="i18n-en">88.9% overall across 350 eps</span></div>
+          <div class="metric-note"><span class="i18n-zh">750 组综合成功率 94.40%</span><span class="i18n-en">94.40% overall · 750 pairs</span></div>
         </div>
       </div>
     </div>
@@ -1192,6 +1192,23 @@
         </div>
       </div>
 
+      <h3><span class="i18n-zh">LIBERO 扩充评测 · 50 项任务，750 组配对条件</span><span class="i18n-en">Expanded LIBERO evaluation · 50 tasks, 750 pairs</span></h3>
+      <p style="line-height:1.65;color:var(--ink-secondary);margin:10px 0 18px"><span class="i18n-zh">冻结模型后，在原有 350 组配对条件上补测 400 组原任务初态。合并后每项任务各测 15 次，两套策略共执行 1,500 回合。原任务净少成功 1 次，差值的 95% 置信区间为 [−1.33, +1.17] 个百分点。迁移任务沿用原有 150 组结果。</span><span class="i18n-en">With both checkpoints frozen, we added 400 source-task pairs to the original 350 pairs. Each task now has 15 initial states, for 1,500 episodes across both policies. SteerWAM completed one fewer source episode (95% CI for the difference: −1.33 to +1.17 pp). The 150 transfer pairs are unchanged.</span></p>
+      <div class="table-container">
+        <table>
+          <thead><tr><th><span class="i18n-zh">任务</span><span class="i18n-en">Task</span></th><th>WAVE-0</th><th>SteerWAM</th><th><span class="i18n-zh">差值</span><span class="i18n-en">Difference</span></th></tr></thead>
+          <tbody>
+            <tr><td><span class="i18n-zh">空间</span><span class="i18n-en">Spatial</span></td><td>100.00% (150/150)</td><td class="num-strong">98.00% (147/150)</td><td>-2.00 pp</td></tr>
+            <tr><td><span class="i18n-zh">物体</span><span class="i18n-en">Object</span></td><td>100.00% (150/150)</td><td class="num-strong">100.00% (150/150)</td><td>0.00 pp</td></tr>
+            <tr><td><span class="i18n-zh">目标理解</span><span class="i18n-en">Goal</span></td><td>97.33% (146/150)</td><td class="num-strong">100.00% (150/150)</td><td>+2.67 pp</td></tr>
+            <tr><td><span class="i18n-zh">长时序</span><span class="i18n-en">Long</span></td><td>98.00% (147/150)</td><td class="num-strong">96.67% (145/150)</td><td>-1.33 pp</td></tr>
+            <tr class="summary-row"><td><span class="i18n-zh">原任务合计</span><span class="i18n-en">Source total</span></td><td>98.83% (593/600)</td><td class="num-strong">98.67% (592/600)</td><td>-0.17 pp</td></tr>
+            <tr><td><span class="i18n-zh">迁移任务</span><span class="i18n-en">Transfer</span></td><td>12.67% (19/150)</td><td class="num-strong">77.33% (116/150)</td><td>+64.67 pp</td></tr>
+            <tr class="summary-row"><td><span class="i18n-zh">全部任务</span><span class="i18n-en">Overall</span></td><td>81.60% (612/750)</td><td class="num-strong">94.40% (708/750)</td><td>+12.80 pp</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 style="margin:32px 0 14px"><span class="i18n-zh">补测前的分阶段结果（含开发集）</span><span class="i18n-en">Earlier evaluations including development</span></h3>
       <div class="table-container">
         <table>
           <thead>
@@ -1225,7 +1242,7 @@
               <td><span class="i18n-zh">独立测试集（350 组）</span><span class="i18n-en">Held-Out Final (350 eps)</span></td>
               <td>12.7% (19/150)</td>
               <td class="num-strong">77.3% (116/150)</td>
-              <td>+64.6 pp [+42.0, +83.3]</td>
+              <td>+64.67 pp [+42.0, +83.3]</td>
               <td>97 / 0</td>
               <td>98.5% &rarr; 97.5% (195/200)</td>
             </tr>
